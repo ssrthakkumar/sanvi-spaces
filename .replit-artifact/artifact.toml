@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Sanvi Creations"
+version = "1.0.0"
+id = "artifacts/sanvi-creations"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21852
+
+[services.development]
+run = "pnpm --filter @workspace/sanvi-creations run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/sanvi-creations", "run", "build" ]
+publicDir = "artifacts/sanvi-creations/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21852"
+BASE_PATH = "/"
